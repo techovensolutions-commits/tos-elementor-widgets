@@ -1,0 +1,16 @@
+/* Elementor editor: expose the popup child Container as an editable drop zone. */
+.elementor-editor-active .elementor-widget-toaew-popup-button .toaew-popup-button__overlay,
+.elementor-editor-preview .elementor-widget-toaew-popup-button .toaew-popup-button__overlay,
+.toaew-popup-button--edit .toaew-popup-button__overlay{position:relative;inset:auto;z-index:auto;display:block!important;margin-top:14px;padding:0;background:transparent;opacity:1;visibility:visible;border:1px dashed #a7a7a7;min-height:90px}
+.elementor-editor-active .elementor-widget-toaew-popup-button .toaew-popup-button__dialog,
+.elementor-editor-preview .elementor-widget-toaew-popup-button .toaew-popup-button__dialog,
+.toaew-popup-button--edit .toaew-popup-button__dialog{width:100%;max-width:none;max-height:none;overflow:visible;transform:none;box-shadow:none}
+.elementor-editor-active .elementor-widget-toaew-popup-button .toaew-popup-button__close,
+.elementor-editor-preview .elementor-widget-toaew-popup-button .toaew-popup-button__close,
+.toaew-popup-button--edit .toaew-popup-button__close{display:none}
+.elementor-editor-active .elementor-widget-toaew-popup-button .toaew-popup-button__content,
+.elementor-editor-preview .elementor-widget-toaew-popup-button .toaew-popup-button__content,
+.toaew-popup-button--edit .toaew-popup-button__content{padding:0}
+.elementor-editor-active .elementor-widget-toaew-popup-button .toaew-popup-button__overlay[hidden],
+.elementor-editor-preview .elementor-widget-toaew-popup-button .toaew-popup-button__overlay[hidden],
+.toaew-popup-button--edit .toaew-popup-button__overlay[hidden]{display:block!important}

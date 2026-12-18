@@ -244,6 +244,27 @@ final class TOAEW_Plugin {
 			return;
 		}
 
+		// TOS Popup Button nested-element editor assets.
+		if ( ! wp_script_is( 'toaew-popup-button-editor', 'registered' ) ) {
+			wp_register_script(
+				'toaew-popup-button-editor',
+				TOAEW_PLUGIN_URL . 'assets/js/popup-button-editor.js',
+				array( 'jquery', 'elementor-common', 'elementor-editor', 'nested-elements' ),
+				TOAEW_VERSION,
+				true
+			);
+		}
+		if ( ! wp_style_is( 'toaew-popup-button-editor', 'registered' ) ) {
+			wp_register_style(
+				'toaew-popup-button-editor',
+				TOAEW_PLUGIN_URL . 'assets/css/popup-button-editor.css',
+				array(),
+				TOAEW_VERSION
+			);
+		}
+		wp_enqueue_script( 'toaew-popup-button-editor' );
+		wp_enqueue_style( 'toaew-popup-button-editor' );
+
 		if ( ! wp_script_is( 'toaew-scrollable-tabs-editor', 'registered' ) ) {
 			wp_register_script(
 				'toaew-scrollable-tabs-editor',

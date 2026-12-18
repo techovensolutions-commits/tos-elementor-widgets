@@ -1,0 +1,14 @@
+/* TOS Popup Button */
+.toaew-popup-button{display:inline-block;--toaew-popup-overlay:rgba(0,0,0,.65)}
+.toaew-popup-button__trigger{display:inline-flex;align-items:center;justify-content:center;gap:.55em;border:0;cursor:pointer;font:inherit;line-height:1.2;text-decoration:none;transition:color .2s ease,background-color .2s ease,transform .2s ease}
+.toaew-popup-button__trigger:focus-visible,.toaew-popup-button__close:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.toaew-popup-button__overlay{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:24px;background:var(--toaew-popup-overlay);opacity:0;visibility:hidden;transition:opacity .22s ease,visibility .22s ease}
+.toaew-popup-button--top .toaew-popup-button__overlay{align-items:flex-start}.toaew-popup-button--bottom .toaew-popup-button__overlay{align-items:flex-end}
+.toaew-popup-button__overlay[hidden]{display:none}.toaew-popup-button__overlay.is-open{opacity:1;visibility:visible}
+.toaew-popup-button__dialog{position:relative;width:min(760px,100%);max-width:100%;max-height:85vh;overflow:auto;background:#fff;border-radius:12px;box-shadow:0 24px 80px rgba(0,0,0,.24);transform:translateY(12px) scale(.985);transition:transform .22s ease;overscroll-behavior:contain}
+.toaew-popup-button__overlay.is-open .toaew-popup-button__dialog{transform:translateY(0) scale(1)}
+.toaew-popup-button__content{padding:32px}.toaew-popup-button__close{position:sticky;float:right;top:12px;z-index:5;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;margin:12px 12px -48px 0;padding:0;border:0;border-radius:50%;background:rgba(0,0,0,.06);color:#222;font:inherit;font-size:28px;line-height:1;cursor:pointer}
+body.toaew-popup-open{overflow:hidden}
+@media(max-width:767px){.toaew-popup-button__overlay{padding:12px}.toaew-popup-button__content{padding:22px}.toaew-popup-button__dialog{max-height:92vh}}
+@media(prefers-reduced-motion:reduce){.toaew-popup-button__overlay,.toaew-popup-button__dialog,.toaew-popup-button__trigger{transition:none}}
+CSS

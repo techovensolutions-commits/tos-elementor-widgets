@@ -1,0 +1,206 @@
+<?php
+/**
+ * Widget: TOS Popup Button. One native Elementor Container is nested inside
+ * this widget and rendered as the content of a self-contained modal.
+ *
+ * @package TOAEW
+ */
+if ( ! defined( 'ABSPATH' ) ) { exit; }
+if ( ! class_exists( '\Elementor\Modules\NestedElements\Base\Widget_Nested_Base' ) ) { return; }
+
+use Elementor\Controls_Manager;
+use Elementor\Group_Control_Box_Shadow;
+use Elementor\Group_Control_Typography;
+use Elementor\Modules\NestedElements\Base\Widget_Nested_Base;
+
+class TOAEW_Widget_Popup_Button extends Widget_Nested_Base {
+
+	public function get_name() { return 'toaew-popup-button'; }
+	public function get_title() { return esc_html__( 'TOS Popup Button', 'techoven-aew' ); }
+	public function get_icon() { return 'eicon-button'; }
+	public function get_categories() { return array( 'techoven-advanced-widgets' ); }
+	public function get_keywords() { return array( 'popup', 'modal', 'button', 'team', 'bio', 'details', 'nested', 'container' ); }
+	protected function get_html_wrapper_class() { return 'elementor-widget-toaew-popup-button'; }
+	public function show_in_panel() { return TOAEW_Plugin::toaew_nested_elements_supported(); }
+	public function get_style_depends() { return array( 'toaew-popup-button' ); }
+	public function get_script_depends() { return array( 'toaew-popup-button' ); }
+	public function get_editor_script_depends() { return array( 'nested-elements', 'toaew-popup-button-editor' ); }
+	public function get_editor_style_depends() { return array( 'toaew-popup-button-editor' ); }
+
+	protected function get_default_children_elements() {
+		return array(
+			array(
+				'elType' => 'container',
+				'settings' => array(
+					'_title' => esc_html__( 'Popup Content', 'techoven-aew' ),
+					'content_width' => 'full',
+				),
+			),
+		);
+	}
+	protected function get_default_children_title() { return esc_html__( 'Popup Content', 'techoven-aew' ); }
+	protected function get_default_children_placeholder_selector() { return '.toaew-popup-button__content'; }
+
+	protected function register_controls() {
+		$this->start_controls_section( 'section_button', array( 'label' => esc_html__( 'Button', 'techoven-aew' ) ) );
+		$this->add_control( 'button_text', array(
+			'label' => esc_html__( 'Text', 'techoven-aew' ), 'type' => Controls_Manager::TEXT,
+			'default' => esc_html__( 'View Details', 'techoven-aew' ), 'label_block' => true,
+			'dynamic' => array( 'active' => true ),
+		) );
+		$this->add_control( 'button_icon', array( 'label' => esc_html__( 'Icon', 'techoven-aew' ), 'type' => Controls_Manager::ICONS ) );
+		$this->add_control( 'icon_position', array(
+			'label' => esc_html__( 'Icon Position', 'techoven-aew' ), 'type' => Controls_Manager::CHOOSE, 'default' => 'after',
+			'options' => array(
+				'before' => array( 'title' => esc_html__( 'Before', 'techoven-aew' ), 'icon' => 'eicon-h-align-left' ),
+				'after' => array( 'title' => esc_html__( 'After', 'techoven-aew' ), 'icon' => 'eicon-h-align-right' ),
+			),
+			'toggle' => false, 'condition' => array( 'button_icon[value]!' => '' ),
+		) );
+		$this->end_controls_section();
+
+		$this->start_controls_section( 'section_popup', array( 'label' => esc_html__( 'Popup Settings', 'techoven-aew' ) ) );
+		$this->add_control( 'popup_label', array(
+			'label' => esc_html__( 'Popup Accessible Label', 'techoven-aew' ), 'type' => Controls_Manager::TEXT,
+			'default' => esc_html__( 'Additional details', 'techoven-aew' ), 'label_block' => true,
+		) );
+		$this->add_control( 'close_button', array(
+			'label' => esc_html__( 'Show Close Button', 'techoven-aew' ), 'type' => Controls_Manager::SWITCHER,
+			'return_value' => 'yes', 'default' => 'yes',
+		) );
+		$this->add_control( 'close_on_overlay', array(
+			'label' => esc_html__( 'Close on Overlay Click', 'techoven-aew' ), 'type' => Controls_Manager::SWITCHER,
+			'return_value' => 'yes', 'default' => 'yes',
+		) );
+		$this->add_control( 'close_on_escape', array(
+			'label' => esc_html__( 'Close on Escape Key', 'techoven-aew' ), 'type' => Controls_Manager::SWITCHER,
+			'return_value' => 'yes', 'default' => 'yes',
+		) );
+		$this->add_responsive_control( 'popup_width', array(
+			'label' => esc_html__( 'Popup Width', 'techoven-aew' ), 'type' => Controls_Manager::SLIDER,
+			'size_units' => array( 'px', '%', 'vw' ),
+			'range' => array( 'px' => array( 'min' => 280, 'max' => 1400 ), '%' => array( 'min' => 40, 'max' => 100 ), 'vw' => array( 'min' => 30, 'max' => 100 ) ),
+			'default' => array( 'unit' => 'px', 'size' => 760 ),
+			'tablet_default' => array( 'unit' => '%', 'size' => 85 ), 'mobile_default' => array( 'unit' => '%', 'size' => 94 ),
+			'selectors' => array( '{{WRAPPER}} .toaew-popup-button__dialog' => 'width: {{SIZE}}{{UNIT}};' ),
+		) );
+		$this->add_responsive_control( 'popup_max_height', array(
+			'label' => esc_html__( 'Popup Max Height', 'techoven-aew' ), 'type' => Controls_Manager::SLIDER,
+			'size_units' => array( 'px', 'vh' ),
+			'range' => array( 'px' => array( 'min' => 240, 'max' => 1200 ), 'vh' => array( 'min' => 40, 'max' => 100 ) ),
+			'default' => array( 'unit' => 'vh', 'size' => 85 ),
+			'selectors' => array( '{{WRAPPER}} .toaew-popup-button__dialog' => 'max-height: {{SIZE}}{{UNIT}};' ),
+		) );
+		$this->add_control( 'popup_position', array(
+			'label' => esc_html__( 'Vertical Position', 'techoven-aew' ), 'type' => Controls_Manager::SELECT, 'default' => 'center',
+			'options' => array( 'center' => esc_html__( 'Center', 'techoven-aew' ), 'top' => esc_html__( 'Top', 'techoven-aew' ), 'bottom' => esc_html__( 'Bottom', 'techoven-aew' ) ),
+		) );
+		$this->end_controls_section();
+
+		$this->start_controls_section( 'section_style_button', array( 'label' => esc_html__( 'Button', 'techoven-aew' ), 'tab' => Controls_Manager::TAB_STYLE ) );
+		$this->add_group_control( Group_Control_Typography::get_type(), array( 'name' => 'button_typography', 'selector' => '{{WRAPPER}} .toaew-popup-button__trigger' ) );
+		$this->start_controls_tabs( 'button_colors' );
+		$this->start_controls_tab( 'button_normal', array( 'label' => esc_html__( 'Normal', 'techoven-aew' ) ) );
+		$this->add_control( 'button_color', array(
+			'label' => esc_html__( 'Text Color', 'techoven-aew' ), 'type' => Controls_Manager::COLOR, 'default' => '#ffffff',
+			'selectors' => array( '{{WRAPPER}} .toaew-popup-button__trigger' => 'color: {{VALUE}};' ),
+		) );
+		$this->add_control( 'button_background', array(
+			'label' => esc_html__( 'Background', 'techoven-aew' ), 'type' => Controls_Manager::COLOR, 'default' => '#222222',
+			'selectors' => array( '{{WRAPPER}} .toaew-popup-button__trigger' => 'background-color: {{VALUE}};' ),
+		) );
+		$this->end_controls_tab();
+		$this->start_controls_tab( 'button_hover', array( 'label' => esc_html__( 'Hover', 'techoven-aew' ) ) );
+		$this->add_control( 'button_hover_color', array(
+			'label' => esc_html__( 'Text Color', 'techoven-aew' ), 'type' => Controls_Manager::COLOR,
+			'selectors' => array( '{{WRAPPER}} .toaew-popup-button__trigger:hover' => 'color: {{VALUE}};' ),
+		) );
+		$this->add_control( 'button_hover_background', array(
+			'label' => esc_html__( 'Background', 'techoven-aew' ), 'type' => Controls_Manager::COLOR,
+			'selectors' => array( '{{WRAPPER}} .toaew-popup-button__trigger:hover' => 'background-color: {{VALUE}};' ),
+		) );
+		$this->end_controls_tab();
+		$this->end_controls_tabs();
+		$this->add_responsive_control( 'button_padding', array(
+			'label' => esc_html__( 'Padding', 'techoven-aew' ), 'type' => Controls_Manager::DIMENSIONS,
+			'size_units' => array( 'px', 'em', '%' ),
+			'default' => array( 'top' => 12, 'right' => 22, 'bottom' => 12, 'left' => 22, 'unit' => 'px', 'isLinked' => false ),
+			'selectors' => array( '{{WRAPPER}} .toaew-popup-button__trigger' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ),
+		) );
+		$this->add_responsive_control( 'button_radius', array(
+			'label' => esc_html__( 'Border Radius', 'techoven-aew' ), 'type' => Controls_Manager::DIMENSIONS, 'size_units' => array( 'px', '%' ),
+			'selectors' => array( '{{WRAPPER}} .toaew-popup-button__trigger' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ),
+		) );
+		$this->add_group_control( Group_Control_Box_Shadow::get_type(), array( 'name' => 'button_shadow', 'selector' => '{{WRAPPER}} .toaew-popup-button__trigger' ) );
+		$this->end_controls_section();
+
+		$this->start_controls_section( 'section_style_popup', array( 'label' => esc_html__( 'Popup', 'techoven-aew' ), 'tab' => Controls_Manager::TAB_STYLE ) );
+		$this->add_control( 'overlay_color', array(
+			'label' => esc_html__( 'Overlay Color', 'techoven-aew' ), 'type' => Controls_Manager::COLOR, 'default' => 'rgba(0,0,0,0.65)',
+			'selectors' => array( '{{WRAPPER}} .toaew-popup-button' => '--toaew-popup-overlay: {{VALUE}};' ),
+		) );
+		$this->add_control( 'popup_background', array(
+			'label' => esc_html__( 'Popup Background', 'techoven-aew' ), 'type' => Controls_Manager::COLOR, 'default' => '#ffffff',
+			'selectors' => array( '{{WRAPPER}} .toaew-popup-button__dialog' => 'background-color: {{VALUE}};' ),
+		) );
+		$this->add_responsive_control( 'popup_radius', array(
+			'label' => esc_html__( 'Popup Border Radius', 'techoven-aew' ), 'type' => Controls_Manager::DIMENSIONS, 'size_units' => array( 'px', '%' ),
+			'default' => array( 'top' => 12, 'right' => 12, 'bottom' => 12, 'left' => 12, 'unit' => 'px', 'isLinked' => true ),
+			'selectors' => array( '{{WRAPPER}} .toaew-popup-button__dialog' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ),
+		) );
+		$this->add_responsive_control( 'popup_padding', array(
+			'label' => esc_html__( 'Popup Padding', 'techoven-aew' ), 'type' => Controls_Manager::DIMENSIONS, 'size_units' => array( 'px', 'em', '%' ),
+			'default' => array( 'top' => 32, 'right' => 32, 'bottom' => 32, 'left' => 32, 'unit' => 'px', 'isLinked' => true ),
+			'selectors' => array( '{{WRAPPER}} .toaew-popup-button__content' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ),
+		) );
+		$this->add_group_control( Group_Control_Box_Shadow::get_type(), array( 'name' => 'popup_shadow', 'selector' => '{{WRAPPER}} .toaew-popup-button__dialog' ) );
+		$this->add_control( 'close_color', array(
+			'label' => esc_html__( 'Close Icon Color', 'techoven-aew' ), 'type' => Controls_Manager::COLOR, 'default' => '#222222',
+			'selectors' => array( '{{WRAPPER}} .toaew-popup-button__close' => 'color: {{VALUE}};' ),
+			'condition' => array( 'close_button' => 'yes' ),
+		) );
+		$this->end_controls_section();
+	}
+
+	protected function render() {
+		$s = $this->get_settings_for_display();
+		$id = 'toaew-popup-' . $this->get_id();
+		$text = isset( $s['button_text'] ) ? $s['button_text'] : '';
+		$title = ! empty( $s['popup_label'] ) ? $s['popup_label'] : esc_html__( 'Additional details', 'techoven-aew' );
+		$position = in_array( $s['popup_position'] ?? 'center', array( 'center', 'top', 'bottom' ), true ) ? $s['popup_position'] : 'center';
+
+		$this->add_render_attribute( 'root', array(
+			'class' => array( 'toaew-popup-button', 'toaew-popup-button--' . $position ),
+			'data-close-overlay' => ( 'yes' === ( $s['close_on_overlay'] ?? 'yes' ) ) ? 'yes' : 'no',
+			'data-close-escape' => ( 'yes' === ( $s['close_on_escape'] ?? 'yes' ) ) ? 'yes' : 'no',
+		) );
+		$this->add_render_attribute( 'trigger', array(
+			'class' => 'toaew-popup-button__trigger', 'type' => 'button',
+			'aria-haspopup' => 'dialog', 'aria-controls' => $id, 'aria-expanded' => 'false',
+		) );
+		$this->add_render_attribute( 'overlay', array( 'id' => $id, 'class' => 'toaew-popup-button__overlay', 'hidden' => 'hidden' ) );
+		?>
+		<div <?php $this->print_render_attribute_string( 'root' ); ?>>
+			<button <?php $this->print_render_attribute_string( 'trigger' ); ?>>
+				<?php if ( ! empty( $s['button_icon']['value'] ) && 'before' === ( $s['icon_position'] ?? 'after' ) ) : ?>
+					<?php \Elementor\Icons_Manager::render_icon( $s['button_icon'], array( 'aria-hidden' => 'true' ) ); ?>
+				<?php endif; ?>
+				<span class="toaew-popup-button__label"><?php echo esc_html( $text ); ?></span>
+				<?php if ( ! empty( $s['button_icon']['value'] ) && 'after' === ( $s['icon_position'] ?? 'after' ) ) : ?>
+					<?php \Elementor\Icons_Manager::render_icon( $s['button_icon'], array( 'aria-hidden' => 'true' ) ); ?>
+				<?php endif; ?>
+			</button>
+			<div <?php $this->print_render_attribute_string( 'overlay' ); ?>>
+				<div class="toaew-popup-button__dialog" role="dialog" aria-modal="true" aria-label="<?php echo esc_attr( $title ); ?>" tabindex="-1">
+					<?php if ( 'yes' === ( $s['close_button'] ?? 'yes' ) ) : ?>
+						<button class="toaew-popup-button__close" type="button" aria-label="<?php echo esc_attr__( 'Close popup', 'techoven-aew' ); ?>"><span aria-hidden="true">&times;</span></button>
+					<?php endif; ?>
+					<div class="toaew-popup-button__content">
+						<?php $this->print_child( 0 ); ?>
+					</div>
+				</div>
+			</div>
+		</div>
+		<?php
+	}
+}

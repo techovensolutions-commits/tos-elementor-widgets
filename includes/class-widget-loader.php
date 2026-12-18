@@ -29,6 +29,8 @@ class TOAEW_Widget_Loader {
 		'class-testimonial-marquee.php',
 		'class-case-study-showcase.php',
 		'class-scrollable-tabs.php',
+		// 0.9.14.
+		'class-popup-button.php',
 		'class-pie-chart.php',
 		'class-scroll-text-fill.php',
 		'class-vertical-image-tabs.php',
