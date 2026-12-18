@@ -329,9 +329,7 @@ class TOAEW_Widget_Popup_Button extends Widget_Nested_Base {
 			</button>
 			<div class="toaew-popup-button__overlay">
 				<div class="toaew-popup-button__dialog" role="dialog" aria-modal="true">
-					<# if ( 'yes' === settings.close_button ) { #>
-						<button class="toaew-popup-button__close toaew-popup-button__close--{{ settings.close_position || 'top-right' }}" type="button" aria-label="<?php echo esc_attr__( 'Close popup', 'techoven-aew' ); ?>"><span aria-hidden="true">&times;</span></button>
-					<# } #>
+					<button class="toaew-popup-button__close toaew-popup-button__close--{{ settings.close_position || 'top-right' }}" type="button" aria-label="<?php echo esc_attr__( 'Close popup preview', 'techoven-aew' ); ?>"><span aria-hidden="true">&times;</span></button>
 					<div class="toaew-popup-button__content"></div>
 				</div>
 			</div>
