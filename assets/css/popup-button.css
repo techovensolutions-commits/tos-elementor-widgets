@@ -19,3 +19,6 @@ CSS
 .toaew-popup-button__close--top-right{right:14px;left:auto;top:14px;bottom:auto}
 .toaew-popup-button__close--bottom-left{left:14px;right:auto;bottom:14px;top:auto}
 .toaew-popup-button__close--bottom-right{right:14px;left:auto;bottom:14px;top:auto}
+
+.toaew-popup-button__trigger .toaew-popup-button__icon{display:inline-flex;align-items:center;justify-content:center;line-height:1}
+.toaew-popup-button__trigger .toaew-popup-button__icon svg{display:block;width:1em;height:1em}
