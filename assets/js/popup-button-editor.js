@@ -10,58 +10,85 @@ function patchModels(){if(!window.$e||!$e.components||!$e.components.get('docume
 function register(){if(registered){patchModels();return true;}if(!ready()||!build()){return false;}defaults();elementor.elementsManager.registerElementType(instance);registered=true;patchModels();return true;}
 window.toaewPopupButtonRegister=register;
 
-// The editor runs in the parent document while the live canvas is inside
-// Elementor's preview iframe. Handle preview clicks inside that iframe
-// directly so the modal works even when frontend widget JS is not initialized.
+// Elementor's editor UI lives in the parent document, but the rendered widget
+// lives in a preview iframe. Rebind after every iframe navigation so clicks
+// are never attached to an obsolete preview document.
 var previewDocument=null;
+function closestElement(target,selector){
+	if(!target){return null;}
+	if(target.nodeType!==1){target=target.parentElement;}
+	return target&&target.closest?target.closest(selector):null;
+}
+function closeEditorPopup(root){
+	if(!root){return;}
+	root.classList.remove('toaew-popup-button--editor-open');
+	root.classList.add('toaew-popup-button--editor-closed');
+	var overlay=root.querySelector('.toaew-popup-button__overlay');
+	if(overlay){overlay.classList.remove('is-open');overlay.hidden=true;}
+	var trigger=root.querySelector('.toaew-popup-button__trigger');
+	if(trigger){trigger.setAttribute('aria-expanded','false');}
+}
 function bindPreviewClicks(){
 	var frame=document.getElementById('elementor-preview-iframe');
-	if(!frame||!frame.contentDocument){return false;}
+	if(!frame){return false;}
 	var doc=frame.contentDocument;
+	if(!doc||!doc.documentElement||!doc.body){return false;}
 	if(previewDocument===doc){return true;}
 	previewDocument=doc;
 	doc.addEventListener('click',function(event){
-		var closeButton=event.target.closest('.toaew-popup-button__close');
+		var closeButton=closestElement(event.target,'.toaew-popup-button__close');
 		if(closeButton){
 			var closeRoot=closeButton.closest('.toaew-popup-button');
-			if(closeRoot){
-				event.preventDefault();
-				event.stopImmediatePropagation();
-				closeRoot.classList.remove('toaew-popup-button--editor-open');
-				closeRoot.classList.add('toaew-popup-button--editor-closed');
-				var closeOverlay=closeRoot.querySelector('.toaew-popup-button__overlay');
-				if(closeOverlay){closeOverlay.classList.remove('is-open');closeOverlay.hidden=true;}
-			}
+			if(closeRoot){event.preventDefault();event.stopImmediatePropagation();closeEditorPopup(closeRoot);}
 			return;
 		}
-		var trigger=event.target.closest('.toaew-popup-button__trigger');
+		var overlayClick=closestElement(event.target,'.toaew-popup-button__overlay');
+		if(overlayClick&&event.target===overlayClick&&overlayClick.getAttribute('data-close-overlay')!=='no'){
+			var overlayRoot=overlayClick.closest('.toaew-popup-button');
+			if(overlayRoot){event.preventDefault();event.stopImmediatePropagation();closeEditorPopup(overlayRoot);}
+			return;
+		}
+		var trigger=closestElement(event.target,'.toaew-popup-button__trigger');
 		if(!trigger){return;}
 		var root=trigger.closest('.toaew-popup-button');
 		if(!root){return;}
 		event.preventDefault();
 		event.stopImmediatePropagation();
 		doc.querySelectorAll('.toaew-popup-button--editor-open').forEach(function(openRoot){
-			openRoot.classList.remove('toaew-popup-button--editor-open');
-			openRoot.classList.add('toaew-popup-button--editor-closed');
-			var oldOverlay=openRoot.querySelector('.toaew-popup-button__overlay');
-			if(oldOverlay){oldOverlay.classList.remove('is-open');oldOverlay.hidden=true;}
+			if(openRoot!==root){closeEditorPopup(openRoot);}
 		});
+		if(root.classList.contains('toaew-popup-button--editor-open')){
+			closeEditorPopup(root);
+			return;
+		}
 		root.classList.remove('toaew-popup-button--editor-closed');
 		root.classList.add('toaew-popup-button--editor-open');
 		var overlay=root.querySelector('.toaew-popup-button__overlay');
 		if(overlay){overlay.hidden=false;overlay.classList.add('is-open');}
+		trigger.setAttribute('aria-expanded','true');
+	},true);
+	doc.addEventListener('keydown',function(event){
+		if(event.key!=='Escape'){return;}
+		var openRoot=doc.querySelector('.toaew-popup-button--editor-open');
+		if(openRoot&&openRoot.getAttribute('data-close-escape')!=='no'){closeEditorPopup(openRoot);}
 	},true);
 	return true;
 }
-function bindPreviewWhenReady(){
-	if(bindPreviewClicks()){return;}
-	window.setTimeout(bindPreviewWhenReady,250);
+function bindPreviewWhenReady(){bindPreviewClicks();}
+function watchPreviewFrame(){
+	var frame=document.getElementById('elementor-preview-iframe');
+	if(frame&&!frame.__toaewPopupLoadBound){
+		frame.__toaewPopupLoadBound=true;
+		frame.addEventListener('load',function(){previewDocument=null;bindPreviewClicks();});
+	}
+	bindPreviewClicks();
 }
-if(window.elementor&&elementor.on){
-	elementor.on('preview:loaded',bindPreviewWhenReady);
-}
-$(window).on('elementor:init elementor:loaded elementor/preview:loaded',bindPreviewWhenReady);
-bindPreviewWhenReady();
+if(window.elementor&&elementor.on){elementor.on('preview:loaded',watchPreviewFrame);}
+$(window).on('elementor:init elementor:loaded elementor/preview:loaded',watchPreviewFrame);
+watchPreviewFrame();
+// Keep checking because Elementor can replace/navigate the iframe without
+// firing the editor's preview event consistently across versions.
+window.setInterval(watchPreviewFrame,500);
 
 function boot(){if(register()||attempts++>120){return;}window.setTimeout(boot,50);}
 var w=window.elementorCommon&&elementorCommon.elements&&elementorCommon.elements.$window?elementorCommon.elements.$window:$(window);w.on('elementor/nested-element-type-loaded elementor/init-components',boot);$(window).on('elementor:init elementor:loaded elementor/preview:loaded',boot);boot();
