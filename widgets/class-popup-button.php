@@ -38,6 +38,15 @@ class TOAEW_Widget_Popup_Button extends Widget_Nested_Base {
 			),
 		);
 	}
+	/**
+	 * Setting key used for the nested container title.
+	 *
+	 * @return string
+	 */
+	protected function get_default_repeater_title_setting_key() {
+		return '_title';
+	}
+
 	protected function get_default_children_title() { return esc_html__( 'Popup Content', 'techoven-aew' ); }
 	protected function get_default_children_placeholder_selector() { return '.toaew-popup-button__content'; }
 
