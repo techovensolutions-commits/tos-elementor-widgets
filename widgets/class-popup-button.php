@@ -58,7 +58,7 @@ class TOAEW_Widget_Popup_Button extends Widget_Nested_Base {
 		$library = isset( $icon['library'] ) ? $icon['library'] : '';
 
 		if ( $library && class_exists( '\\Elementor\\Icons_Manager' ) && method_exists( '\\Elementor\\Icons_Manager', 'get_icon_manager_tabs' ) ) {
-			$tabs = \\Elementor\\Icons_Manager::get_icon_manager_tabs();
+			$tabs = \Elementor\Icons_Manager::get_icon_manager_tabs();
 			if ( isset( $tabs[ $library ]['name'] ) ) {
 				$styles[] = 'elementor-icons-' . $tabs[ $library ]['name'];
 			}
