@@ -9,6 +9,60 @@ function build(){if(instance){return true;}var B=base(),V=view();if(!B||!V){retu
 function patchModels(){if(!window.$e||!$e.components||!$e.components.get('document')){return;}var c=$e.components.get('document');if(!c.document||!c.document.container){return;}function walk(x){if(!x){return;}if(x.model&&TYPE===x.model.get('widgetType')){defaults();x.model.config=x.model.config||elementor.widgetsCache[TYPE];if(!x.model.config.defaults){x.model.config.defaults=elementor.widgetsCache[TYPE].defaults;}}if(x.children){x.children.forEach(walk);}}walk(c.document.container);}
 function register(){if(registered){patchModels();return true;}if(!ready()||!build()){return false;}defaults();elementor.elementsManager.registerElementType(instance);registered=true;patchModels();return true;}
 window.toaewPopupButtonRegister=register;
+
+// The editor runs in the parent document while the live canvas is inside
+// Elementor's preview iframe. Handle preview clicks inside that iframe
+// directly so the modal works even when frontend widget JS is not initialized.
+var previewDocument=null;
+function bindPreviewClicks(){
+	var frame=document.getElementById('elementor-preview-iframe');
+	if(!frame||!frame.contentDocument){return false;}
+	var doc=frame.contentDocument;
+	if(previewDocument===doc){return true;}
+	previewDocument=doc;
+	doc.addEventListener('click',function(event){
+		var closeButton=event.target.closest('.toaew-popup-button__close');
+		if(closeButton){
+			var closeRoot=closeButton.closest('.toaew-popup-button');
+			if(closeRoot){
+				event.preventDefault();
+				event.stopImmediatePropagation();
+				closeRoot.classList.remove('toaew-popup-button--editor-open');
+				closeRoot.classList.add('toaew-popup-button--editor-closed');
+				var closeOverlay=closeRoot.querySelector('.toaew-popup-button__overlay');
+				if(closeOverlay){closeOverlay.classList.remove('is-open');closeOverlay.hidden=true;}
+			}
+			return;
+		}
+		var trigger=event.target.closest('.toaew-popup-button__trigger');
+		if(!trigger){return;}
+		var root=trigger.closest('.toaew-popup-button');
+		if(!root){return;}
+		event.preventDefault();
+		event.stopImmediatePropagation();
+		doc.querySelectorAll('.toaew-popup-button--editor-open').forEach(function(openRoot){
+			openRoot.classList.remove('toaew-popup-button--editor-open');
+			openRoot.classList.add('toaew-popup-button--editor-closed');
+			var oldOverlay=openRoot.querySelector('.toaew-popup-button__overlay');
+			if(oldOverlay){oldOverlay.classList.remove('is-open');oldOverlay.hidden=true;}
+		});
+		root.classList.remove('toaew-popup-button--editor-closed');
+		root.classList.add('toaew-popup-button--editor-open');
+		var overlay=root.querySelector('.toaew-popup-button__overlay');
+		if(overlay){overlay.hidden=false;overlay.classList.add('is-open');}
+	},true);
+	return true;
+}
+function bindPreviewWhenReady(){
+	if(bindPreviewClicks()){return;}
+	window.setTimeout(bindPreviewWhenReady,250);
+}
+if(window.elementor&&elementor.on){
+	elementor.on('preview:loaded',bindPreviewWhenReady);
+}
+$(window).on('elementor:init elementor:loaded elementor/preview:loaded',bindPreviewWhenReady);
+bindPreviewWhenReady();
+
 function boot(){if(register()||attempts++>120){return;}window.setTimeout(boot,50);}
 var w=window.elementorCommon&&elementorCommon.elements&&elementorCommon.elements.$window?elementorCommon.elements.$window:$(window);w.on('elementor/nested-element-type-loaded elementor/init-components',boot);$(window).on('elementor:init elementor:loaded elementor/preview:loaded',boot);boot();
 }(jQuery));
