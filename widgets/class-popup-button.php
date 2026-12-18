@@ -119,6 +119,18 @@ class TOAEW_Widget_Popup_Button extends Widget_Nested_Base {
 			),
 			'toggle' => false, 'condition' => array( 'button_icon[value]!' => '' ),
 		) );
+		$this->add_control( 'button_icon_color', array(
+			'label' => esc_html__( 'Icon Color', 'techoven-aew' ), 'type' => Controls_Manager::COLOR,
+			'selectors' => array( '{{WRAPPER}} .toaew-popup-button__trigger i' => 'color: {{VALUE}};', '{{WRAPPER}} .toaew-popup-button__trigger svg' => 'fill: {{VALUE}}; color: {{VALUE}};' ),
+			'condition' => array( 'button_icon[value]!' => '' ),
+		) );
+		$this->add_responsive_control( 'button_icon_spacing', array(
+			'label' => esc_html__( 'Icon Spacing', 'techoven-aew' ), 'type' => Controls_Manager::SLIDER,
+			'size_units' => array( 'px', 'em' ), 'range' => array( 'px' => array( 'min' => 0, 'max' => 50 ), 'em' => array( 'min' => 0, 'max' => 3 ) ),
+			'default' => array( 'unit' => 'px', 'size' => 8 ),
+			'selectors' => array( '{{WRAPPER}} .toaew-popup-button__trigger' => 'gap: {{SIZE}}{{UNIT}};' ),
+			'condition' => array( 'button_icon[value]!' => '' ),
+		) );
 		$this->end_controls_section();
 
 		$this->start_controls_section( 'section_popup', array( 'label' => esc_html__( 'Popup Settings', 'techoven-aew' ) ) );
@@ -129,6 +141,11 @@ class TOAEW_Widget_Popup_Button extends Widget_Nested_Base {
 		$this->add_control( 'close_button', array(
 			'label' => esc_html__( 'Show Close Button', 'techoven-aew' ), 'type' => Controls_Manager::SWITCHER,
 			'return_value' => 'yes', 'default' => 'yes',
+		) );
+		$this->add_control( 'close_position', array(
+			'label' => esc_html__( 'Close Button Position', 'techoven-aew' ), 'type' => Controls_Manager::SELECT, 'default' => 'top-right',
+			'options' => array( 'top-right' => esc_html__( 'Top Right', 'techoven-aew' ), 'top-left' => esc_html__( 'Top Left', 'techoven-aew' ), 'bottom-right' => esc_html__( 'Bottom Right', 'techoven-aew' ), 'bottom-left' => esc_html__( 'Bottom Left', 'techoven-aew' ) ),
+			'condition' => array( 'close_button' => 'yes' ),
 		) );
 		$this->add_control( 'close_on_overlay', array(
 			'label' => esc_html__( 'Close on Overlay Click', 'techoven-aew' ), 'type' => Controls_Manager::SWITCHER,
@@ -219,6 +236,30 @@ class TOAEW_Widget_Popup_Button extends Widget_Nested_Base {
 		$this->add_control( 'close_color', array(
 			'label' => esc_html__( 'Close Icon Color', 'techoven-aew' ), 'type' => Controls_Manager::COLOR, 'default' => '#222222',
 			'selectors' => array( '{{WRAPPER}} .toaew-popup-button__close' => 'color: {{VALUE}};' ),
+			'condition' => array( 'close_button' => 'yes' ),
+		) );
+		$this->add_control( 'close_background', array(
+			'label' => esc_html__( 'Close Button Background', 'techoven-aew' ), 'type' => Controls_Manager::COLOR, 'default' => 'rgba(0,0,0,0.06)',
+			'selectors' => array( '{{WRAPPER}} .toaew-popup-button__close' => 'background-color: {{VALUE}};' ),
+			'condition' => array( 'close_button' => 'yes' ),
+		) );
+		$this->add_responsive_control( 'close_padding', array(
+			'label' => esc_html__( 'Close Button Padding', 'techoven-aew' ), 'type' => Controls_Manager::DIMENSIONS,
+			'size_units' => array( 'px', 'em', '%' ), 'default' => array( 'top' => 8, 'right' => 8, 'bottom' => 8, 'left' => 8, 'unit' => 'px', 'isLinked' => true ),
+			'selectors' => array( '{{WRAPPER}} .toaew-popup-button__close' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ),
+			'condition' => array( 'close_button' => 'yes' ),
+		) );
+		$this->add_responsive_control( 'close_radius', array(
+			'label' => esc_html__( 'Close Button Border Radius', 'techoven-aew' ), 'type' => Controls_Manager::DIMENSIONS,
+			'size_units' => array( 'px', '%' ), 'default' => array( 'top' => 8, 'right' => 8, 'bottom' => 8, 'left' => 8, 'unit' => 'px', 'isLinked' => true ),
+			'selectors' => array( '{{WRAPPER}} .toaew-popup-button__close' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ),
+			'condition' => array( 'close_button' => 'yes' ),
+		) );
+		$this->add_responsive_control( 'close_size', array(
+			'label' => esc_html__( 'Close Icon Size', 'techoven-aew' ), 'type' => Controls_Manager::SLIDER,
+			'size_units' => array( 'px', 'em' ), 'range' => array( 'px' => array( 'min' => 10, 'max' => 60 ), 'em' => array( 'min' => 0.5, 'max' => 4 ) ),
+			'default' => array( 'unit' => 'px', 'size' => 24 ),
+			'selectors' => array( '{{WRAPPER}} .toaew-popup-button__close' => 'font-size: {{SIZE}}{{UNIT}};' ),
 			'condition' => array( 'close_button' => 'yes' ),
 		) );
 		$this->end_controls_section();
