@@ -51,7 +51,21 @@ class TOAEW_Widget_Popup_Button extends Widget_Nested_Base {
 	public function get_keywords() { return array( 'popup', 'modal', 'button', 'team', 'bio', 'details', 'nested', 'container' ); }
 	protected function get_html_wrapper_class() { return 'elementor-widget-toaew-popup-button'; }
 	public function show_in_panel() { return TOAEW_Plugin::toaew_nested_elements_supported(); }
-	public function get_style_depends() { return array( 'toaew-popup-button' ); }
+	public function get_style_depends() {
+		$styles = array( 'toaew-popup-button' );
+		$settings = $this->get_settings_for_display();
+		$icon = isset( $settings['button_icon'] ) && is_array( $settings['button_icon'] ) ? $settings['button_icon'] : array();
+		$library = isset( $icon['library'] ) ? $icon['library'] : '';
+
+		if ( $library && class_exists( '\\Elementor\\Icons_Manager' ) && method_exists( '\\Elementor\\Icons_Manager', 'get_icon_manager_tabs' ) ) {
+			$tabs = \\Elementor\\Icons_Manager::get_icon_manager_tabs();
+			if ( isset( $tabs[ $library ]['name'] ) ) {
+				$styles[] = 'elementor-icons-' . $tabs[ $library ]['name'];
+			}
+		}
+
+		return array_values( array_unique( $styles ) );
+	}
 	public function get_script_depends() { return array( 'toaew-popup-button' ); }
 	public function get_editor_script_depends() { return array( 'nested-elements', 'toaew-popup-button-editor' ); }
 	public function get_editor_style_depends() { return array( 'toaew-popup-button-editor' ); }
@@ -129,6 +143,18 @@ class TOAEW_Widget_Popup_Button extends Widget_Nested_Base {
 			'size_units' => array( 'px', 'em' ), 'range' => array( 'px' => array( 'min' => 0, 'max' => 50 ), 'em' => array( 'min' => 0, 'max' => 3 ) ),
 			'default' => array( 'unit' => 'px', 'size' => 8 ),
 			'selectors' => array( '{{WRAPPER}} .toaew-popup-button__trigger' => 'gap: {{SIZE}}{{UNIT}};' ),
+			'condition' => array( 'button_icon[value]!' => '' ),
+		) );
+		$this->add_responsive_control( 'button_icon_size', array(
+			'label' => esc_html__( 'Icon Size', 'techoven-aew' ), 'type' => Controls_Manager::SLIDER,
+			'size_units' => array( 'px', 'em' ),
+			'range' => array( 'px' => array( 'min' => 8, 'max' => 100 ), 'em' => array( 'min' => 0.5, 'max' => 5 ) ),
+			'default' => array( 'unit' => 'px', 'size' => 18 ),
+			'selectors' => array(
+				'{{WRAPPER}} .toaew-popup-button__trigger .elementor-icon' => 'font-size: {{SIZE}}{{UNIT}};',
+				'{{WRAPPER}} .toaew-popup-button__trigger .elementor-icon svg' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
+				'{{WRAPPER}} .toaew-popup-button__trigger > i' => 'font-size: {{SIZE}}{{UNIT}};',
+			),
 			'condition' => array( 'button_icon[value]!' => '' ),
 		) );
 		$this->end_controls_section();
