@@ -10,6 +10,7 @@ if ( ! class_exists( '\Elementor\Modules\NestedElements\Base\Widget_Nested_Base'
 
 use Elementor\Controls_Manager;
 use Elementor\Group_Control_Box_Shadow;
+use Elementor\Group_Control_Border;
 use Elementor\Group_Control_Typography;
 use Elementor\Modules\NestedElements\Base\Widget_Nested_Base;
 
@@ -221,6 +222,14 @@ class TOAEW_Widget_Popup_Button extends Widget_Nested_Base {
 		$this->add_responsive_control( 'button_radius', array(
 			'label' => esc_html__( 'Border Radius', 'techoven-aew' ), 'type' => Controls_Manager::DIMENSIONS, 'size_units' => array( 'px', '%' ),
 			'selectors' => array( '{{WRAPPER}} .toaew-popup-button__trigger' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ),
+		) );
+		$this->add_group_control( Group_Control_Border::get_type(), array(
+			'name' => 'button_border',
+			'selector' => '{{WRAPPER}} .toaew-popup-button__trigger',
+			'fields_options' => array(
+				'border' => array( 'default' => 'none' ),
+				'width' => array( 'default' => array( 'top' => 1, 'right' => 1, 'bottom' => 1, 'left' => 1, 'unit' => 'px' ) ),
+			),
 		) );
 		$this->add_group_control( Group_Control_Box_Shadow::get_type(), array( 'name' => 'button_shadow', 'selector' => '{{WRAPPER}} .toaew-popup-button__trigger' ) );
 		$this->end_controls_section();
