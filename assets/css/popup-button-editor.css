@@ -63,3 +63,14 @@
 	visibility:hidden!important;
 	pointer-events:none!important;
 }
+
+
+/* Override the editor's higher-specificity hidden state when a popup is open. */
+.elementor-editor-active .elementor-widget-toaew-popup-button .toaew-popup-button--editor-open .toaew-popup-button__overlay,
+.elementor-editor-preview .elementor-widget-toaew-popup-button .toaew-popup-button--editor-open .toaew-popup-button__overlay,
+.elementor-editor-active .elementor-widget-toaew-popup-button.toaew-popup-button--editor-open .toaew-popup-button__overlay,
+.elementor-editor-preview .elementor-widget-toaew-popup-button.toaew-popup-button--editor-open .toaew-popup-button__overlay {
+	opacity: 1 !important;
+	visibility: visible !important;
+	pointer-events: auto !important;
+}
