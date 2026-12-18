@@ -52,3 +52,14 @@
 	.elementor-editor-active .elementor-widget-toaew-popup-button .toaew-popup-button__dialog,
 	.elementor-editor-preview .elementor-widget-toaew-popup-button .toaew-popup-button__dialog{max-height:92vh}
 }
+/* Show the selected widget's modal in the editor without affecting other widgets. */
+.elementor-element.elementor-element-edit-mode .toaew-popup-button__overlay:not([hidden]){
+	opacity:1;
+	visibility:visible;
+	pointer-events:auto;
+}
+.elementor-element.elementor-element-edit-mode .toaew-popup-button--editor-closed .toaew-popup-button__overlay{
+	opacity:0!important;
+	visibility:hidden!important;
+	pointer-events:none!important;
+}
