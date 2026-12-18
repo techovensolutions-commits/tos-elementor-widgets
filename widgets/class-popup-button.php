@@ -236,4 +236,30 @@ class TOAEW_Widget_Popup_Button extends Widget_Nested_Base {
 		</div>
 		<?php
 	}
+	/**
+	 * Elementor editor preview template.
+	 *
+	 * The nested-elements view inserts the native child Container into
+	 * .toaew-popup-button__content after this template is rendered.
+	 *
+	 * @return void
+	 */
+	protected function content_template() {
+		?>
+		<div class="toaew-popup-button">
+			<button class="toaew-popup-button__trigger" type="button" aria-haspopup="dialog" aria-expanded="false">
+				<span class="toaew-popup-button__label">{{{ settings.button_text }}}</span>
+			</button>
+			<div class="toaew-popup-button__overlay">
+				<div class="toaew-popup-button__dialog" role="dialog" aria-modal="true">
+					<# if ( 'yes' === settings.close_button ) { #>
+						<button class="toaew-popup-button__close" type="button" aria-label="<?php echo esc_attr__( 'Close popup', 'techoven-aew' ); ?>"><span aria-hidden="true">&times;</span></button>
+					<# } #>
+					<div class="toaew-popup-button__content"></div>
+				</div>
+			</div>
+		</div>
+		<?php
+	}
+
 }
