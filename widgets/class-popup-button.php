@@ -319,12 +319,18 @@ class TOAEW_Widget_Popup_Button extends Widget_Nested_Base {
 		?>
 		<div class="toaew-popup-button">
 			<button class="toaew-popup-button__trigger" type="button" aria-haspopup="dialog" aria-expanded="false">
+				<# if ( settings.button_icon && settings.button_icon.value && settings.icon_position === 'before' ) { #>
+					<span class="toaew-popup-button__icon elementor-icon">{{{ elementor.helpers.renderIcon( view, settings.button_icon, { 'aria-hidden': true }, 'i' , 'object' ).value }}}</span>
+				<# } #>
 				<span class="toaew-popup-button__label">{{{ settings.button_text }}}</span>
+				<# if ( settings.button_icon && settings.button_icon.value && settings.icon_position !== 'before' ) { #>
+					<span class="toaew-popup-button__icon elementor-icon">{{{ elementor.helpers.renderIcon( view, settings.button_icon, { 'aria-hidden': true }, 'i' , 'object' ).value }}}</span>
+				<# } #>
 			</button>
 			<div class="toaew-popup-button__overlay">
 				<div class="toaew-popup-button__dialog" role="dialog" aria-modal="true">
 					<# if ( 'yes' === settings.close_button ) { #>
-						<button class="toaew-popup-button__close" type="button" aria-label="<?php echo esc_attr__( 'Close popup', 'techoven-aew' ); ?>"><span aria-hidden="true">&times;</span></button>
+						<button class="toaew-popup-button__close toaew-popup-button__close--{{ settings.close_position || 'top-right' }}" type="button" aria-label="<?php echo esc_attr__( 'Close popup', 'techoven-aew' ); ?>"><span aria-hidden="true">&times;</span></button>
 					<# } #>
 					<div class="toaew-popup-button__content"></div>
 				</div>
