@@ -43,9 +43,9 @@ function bindPreviewClicks(){
 			return;
 		}
 		var overlayClick=closestElement(event.target,'.toaew-popup-button__overlay');
-		if(overlayClick&&event.target===overlayClick&&overlayClick.getAttribute('data-close-overlay')!=='no'){
+		if(overlayClick&&event.target===overlayClick){
 			var overlayRoot=overlayClick.closest('.toaew-popup-button');
-			if(overlayRoot){event.preventDefault();event.stopImmediatePropagation();closeEditorPopup(overlayRoot);}
+			if(overlayRoot&&overlayRoot.getAttribute('data-close-overlay')!=='no'){event.preventDefault();event.stopImmediatePropagation();closeEditorPopup(overlayRoot);}
 			return;
 		}
 		var trigger=closestElement(event.target,'.toaew-popup-button__trigger');
