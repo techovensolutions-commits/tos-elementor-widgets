@@ -50,6 +50,30 @@ class TOAEW_Widget_Popup_Button extends Widget_Nested_Base {
 	protected function get_default_children_title() { return esc_html__( 'Popup Content', 'techoven-aew' ); }
 	protected function get_default_children_placeholder_selector() { return '.toaew-popup-button__content'; }
 
+	/**
+	 * Provide the nested container blueprint to Elementor's editor.
+	 *
+	 * @return array<string, mixed>
+	 */
+	protected function get_initial_config() {
+		$config = parent::get_initial_config();
+
+		$config['support_nesting']            = true;
+		$config['support_improved_repeaters'] = false;
+
+		if ( empty( $config['defaults'] ) || ! is_array( $config['defaults'] ) ) {
+			$config['defaults'] = array(
+				'elements'                              => $this->get_default_children_elements(),
+				'elements_title'                        => $this->get_default_children_title(),
+				'elements_placeholder_selector'         => $this->get_default_children_placeholder_selector(),
+				'child_container_placeholder_selector'  => $this->get_default_children_container_placeholder_selector(),
+				'repeater_title_setting'                => $this->get_default_repeater_title_setting_key(),
+			);
+		}
+
+		return $config;
+	}
+
 	protected function register_controls() {
 		$this->start_controls_section( 'section_button', array( 'label' => esc_html__( 'Button', 'techoven-aew' ) ) );
 		$this->add_control( 'button_text', array(
