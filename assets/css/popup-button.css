@@ -12,3 +12,10 @@ body.toaew-popup-open{overflow:hidden}
 @media(max-width:767px){.toaew-popup-button__overlay{padding:12px}.toaew-popup-button__content{padding:22px}.toaew-popup-button__dialog{max-height:92vh}}
 @media(prefers-reduced-motion:reduce){.toaew-popup-button__overlay,.toaew-popup-button__dialog,.toaew-popup-button__trigger{transition:none}}
 CSS
+/* Configurable close button placement. */
+.toaew-popup-button__dialog{position:relative}
+.toaew-popup-button__close{position:absolute;float:none;margin:0;top:14px;right:14px;bottom:auto;left:auto}
+.toaew-popup-button__close--top-left{left:14px;right:auto;top:14px;bottom:auto}
+.toaew-popup-button__close--top-right{right:14px;left:auto;top:14px;bottom:auto}
+.toaew-popup-button__close--bottom-left{left:14px;right:auto;bottom:14px;top:auto}
+.toaew-popup-button__close--bottom-right{right:14px;left:auto;bottom:14px;top:auto}
