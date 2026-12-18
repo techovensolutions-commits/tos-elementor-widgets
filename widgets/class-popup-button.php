@@ -15,6 +15,35 @@ use Elementor\Modules\NestedElements\Base\Widget_Nested_Base;
 
 class TOAEW_Widget_Popup_Button extends Widget_Nested_Base {
 
+	/**
+	 * Register frontend assets required by this nested widget.
+	 *
+	 * @param array      $data Widget data.
+	 * @param array|null $args Widget arguments.
+	 */
+	public function __construct( $data = array(), $args = null ) {
+		parent::__construct( $data, $args );
+
+		if ( ! wp_style_is( 'toaew-popup-button', 'registered' ) ) {
+			wp_register_style(
+				'toaew-popup-button',
+				TOAEW_PLUGIN_URL . 'assets/css/popup-button.css',
+				array(),
+				TOAEW_VERSION
+			);
+		}
+
+		if ( ! wp_script_is( 'toaew-popup-button', 'registered' ) ) {
+			wp_register_script(
+				'toaew-popup-button',
+				TOAEW_PLUGIN_URL . 'assets/js/popup-button.js',
+				array( 'elementor-frontend' ),
+				TOAEW_VERSION,
+				true
+			);
+		}
+	}
+
 	public function get_name() { return 'toaew-popup-button'; }
 	public function get_title() { return esc_html__( 'TOS Popup Button', 'techoven-aew' ); }
 	public function get_icon() { return 'eicon-button'; }
