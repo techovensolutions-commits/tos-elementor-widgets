@@ -271,6 +271,7 @@ class TOAEW_Widget_Popup_Button extends Widget_Nested_Base {
 		$text = isset( $s['button_text'] ) ? $s['button_text'] : '';
 		$title = ! empty( $s['popup_label'] ) ? $s['popup_label'] : esc_html__( 'Additional details', 'techoven-aew' );
 		$position = in_array( $s['popup_position'] ?? 'center', array( 'center', 'top', 'bottom' ), true ) ? $s['popup_position'] : 'center';
+		$close_position = in_array( $s['close_position'] ?? 'top-right', array( 'top-right', 'top-left', 'bottom-right', 'bottom-left' ), true ) ? $s['close_position'] : 'top-right';
 
 		$this->add_render_attribute( 'root', array(
 			'class' => array( 'toaew-popup-button', 'toaew-popup-button--' . $position ),
@@ -296,7 +297,7 @@ class TOAEW_Widget_Popup_Button extends Widget_Nested_Base {
 			<div <?php $this->print_render_attribute_string( 'overlay' ); ?>>
 				<div class="toaew-popup-button__dialog" role="dialog" aria-modal="true" aria-label="<?php echo esc_attr( $title ); ?>" tabindex="-1">
 					<?php if ( 'yes' === ( $s['close_button'] ?? 'yes' ) ) : ?>
-						<button class="toaew-popup-button__close" type="button" aria-label="<?php echo esc_attr__( 'Close popup', 'techoven-aew' ); ?>"><span aria-hidden="true">&times;</span></button>
+						<button class="toaew-popup-button__close toaew-popup-button__close--<?php echo esc_attr( $close_position ); ?>" type="button" aria-label="<?php echo esc_attr__( 'Close popup', 'techoven-aew' ); ?>"><span aria-hidden="true">&times;</span></button>
 					<?php endif; ?>
 					<div class="toaew-popup-button__content">
 						<?php $this->print_child( 0 ); ?>
